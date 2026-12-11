@@ -215,6 +215,14 @@ section{padding-top:110px;padding-bottom:110px}
 .drop-ui b{font-family:var(--display);color:var(--ink);font-size:1.05rem;word-break:break-all}
 .drop-ui small{color:var(--ink-soft);font-size:.88rem}
 .fine.dark{color:var(--ink-soft);margin-top:4px}
+.consent{border:0;padding:0;margin:4px 0 0;display:grid;gap:8px}
+.consent legend{font-family:var(--display);font-weight:700;font-size:1rem;color:var(--ink);margin-bottom:8px;padding:0}
+.flow .opt{display:flex;gap:12px;align-items:flex-start;font-family:var(--body);font-size:.98rem;font-weight:400;color:var(--ink-soft);line-height:1.45;cursor:pointer;padding:12px 14px;border:1.5px solid var(--rule);border-radius:12px;background:#fff;transition:border-color .2s,background .2s}
+.flow .opt b{font-family:var(--display);font-weight:700;color:var(--ink)}
+.flow .opt input{flex:0 0 18px;width:18px;height:18px;margin:2px 0 0;accent-color:var(--brass)}
+.flow .opt:has(input:checked){border-color:var(--brass);background:#FBF4E4}
+.flow .ack{background:var(--paper);border-style:dashed}
+.flow .ack.invalid{border-color:#B44A2A}
 @media (max-width:640px){
   .dlg{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0}
   .flow{padding:20px 20px 28px}
@@ -616,6 +624,7 @@ footer a{color:var(--ink)}
         <button type="button" class="chip">Should I sell now or keep growing?</button>
         <button type="button" class="chip">How should I pay myself as the owner?</button>
         <button type="button" class="chip">What would I walk away with after a sale?</button>
+        <button type="button" class="chip" data-other>Something else</button>
       </div>
       <label class="sr" for="f-question">Your question</label>
       <textarea id="f-question" name="question" rows="5" required placeholder="Give us the context. The more you share, the better our answer."></textarea>
@@ -647,14 +656,20 @@ footer a{color:var(--ink)}
     </div>
 
     <div class="step" data-step="5" hidden>
-      <h2>Anything to attach?</h2>
-      <p class="hint">Financials, a P&amp;L, a listing, anything that helps. Optional.</p>
+      <h2>Almost done.</h2>
+      <p class="hint">Attach anything that helps, like financials or a P&amp;L (optional), and tell us how to handle your question.</p>
       <label class="drop"><input type="file" name="attachment" accept=".pdf,.xls,.xlsx,.csv,.doc,.docx,.png,.jpg,.jpeg">
         <span class="drop-ui"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><b id="filename">Choose a file</b><small>PDF, spreadsheet, Word or image. Up to 5 MB.</small></span>
       </label>
+      <fieldset class="consent">
+        <legend>If we answer your question on the show</legend>
+        <label class="opt"><input type="radio" name="on_the_show" value="Keep it anonymous" checked><span><b>Keep it anonymous.</b> Change names, numbers and anything that could identify me.</span></label>
+        <label class="opt"><input type="radio" name="on_the_show" value="OK to share real details"><span><b>You can share the real details,</b> including my business name.</span></label>
+        <label class="opt"><input type="radio" name="on_the_show" value="Private reply only"><span><b>Don't use it on the show.</b> Just reply to me privately.</span></label>
+      </fieldset>
+      <label class="opt ack"><input type="checkbox" name="acknowledged" value="Yes" id="ackbox"><span>I understand Rob and Loren are sharing their general opinion, not legal, tax or financial advice, and a quick take is not a formal valuation.</span></label>
       <p class="err" role="alert"></p>
       <div class="nav"><button type="button" class="back">Back</button><button type="submit" class="btn btn-brass" id="sendbtn">Send to Rob and Loren</button></div>
-      <p class="fine dark">We leave out names and anything that identifies you if we use your question on the show. Nothing here is financial, tax or legal advice.</p>
     </div>
   </form>
 </dialog>
@@ -732,18 +747,22 @@ footer a{color:var(--ink)}
     var steps=[].slice.call(form.querySelectorAll('.step')), N=steps.length, cur=0;
     var bar=document.getElementById('progbar'), count=document.getElementById('stepcount');
     var AJAX='https://formsubmit.co/ajax/team@mildlywealthy.com';
-    var sentStart=false, sentPartial=false, done=false, furthest=0;
+    var started=false, sent=false, done=false, furthest=0, closeTimer=null, idleTimer=null;
+    var CLOSE_WAIT=90*1000, IDLE_WAIT=10*60*1000;
 
     function val(n){var el=form.elements[n];if(!el)return '';if(el.length&&!el.tagName){for(var i=0;i<el.length;i++)if(el[i].checked)return el[i].value;return '';}return (el.value||'').trim();}
     function snapshot(kind){
-      return {_subject:'Ask the hosts: '+kind+' ('+(val('name')||'no name')+')',_template:'table',_honey:val('_honey'),
+      return {_subject:'Ask the hosts: unfinished ('+(val('name')||'no name')+')',_template:'table',_honey:val('_honey'),
         status:kind,name:val('name'),email:val('email'),question:val('question'),industry:val('industry'),
-        location:val('location'),website:val('website'),wants_valuation:val('wants_valuation'),revenue:val('revenue'),profit:val('profit'),
+        location:val('location'),website:val('website'),wants_valuation:val('wants_valuation'),revenue:val('revenue'),profit:val('profit'),on_the_show:furthest>=N-1?val('on_the_show'):'(not reached)',
         last_step_reached:(furthest+1)+' of '+N};
     }
     function post(data,keep){
       if(data._honey)return;
-      try{fetch(AJAX,{method:'POST',keepalive:!!keep,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});}catch(e){}
+      var fd=new FormData();Object.keys(data).forEach(function(k){fd.append(k,data[k]);});
+      // FormData needs no CORS preflight, so it also works while the page is closing
+      if(keep&&navigator.sendBeacon&&navigator.sendBeacon(AJAX,fd))return;
+      try{fetch(AJAX,{method:'POST',keepalive:!!keep,headers:{'Accept':'application/json'},body:fd});}catch(e){}
     }
     function show(i,back){
       steps[cur].hidden=true;cur=i;var st=steps[cur];st.hidden=false;
@@ -764,12 +783,17 @@ footer a{color:var(--ink)}
       var t=e.target.closest('button');if(!t)return;
       if(t.classList.contains('next')){
         if(!check())return;
-        if(cur===0&&!sentStart){sentStart=true;post(snapshot('new lead started'));}
+        if(cur===0)started=true;
         show(cur+1);
       } else if(t.classList.contains('back')){show(cur-1,true);}
       else if(t.classList.contains('chip')){
-        var ta=form.elements.question;form.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});t.classList.add('on');
-        if(!ta.value.trim()||/\?$/.test(ta.value.trim())&&ta.value.length<60){ta.value=t.textContent+' ';}
+        var ta=form.elements.question, chipText=[].map.call(form.querySelectorAll('.chip:not([data-other])'),function(c){return c.textContent;});
+        var untouched=!ta.value.trim()||chipText.indexOf(ta.value.trim())>-1;
+        form.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});t.classList.add('on');
+        if(t.hasAttribute('data-other')){
+          if(untouched)ta.value='';
+          ta.placeholder="What's on your mind? Give us the context and we'll take it from there.";
+        } else if(untouched){ta.value=t.textContent+' ';}
         ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);
       }
     });
@@ -778,6 +802,7 @@ footer a{color:var(--ink)}
     });
     [].forEach.call(form.elements.wants_valuation,function(r){r.addEventListener('change',function(){
       form.querySelector('.valfields').hidden=val('wants_valuation')!=='Yes';});});
+    document.getElementById('ackbox').addEventListener('change',function(){this.closest('.ack').classList.remove('invalid');err5.textContent='';});
     var fileIn=form.elements.attachment, fname=document.getElementById('filename'), err5=steps[N-1].querySelector('.err');
     fileIn.addEventListener('change',function(){
       var f=fileIn.files[0];err5.textContent='';
@@ -786,15 +811,26 @@ footer a{color:var(--ink)}
     });
     form.addEventListener('submit',function(e){
       if(cur!==N-1){e.preventDefault();return;}
+      var ack=document.getElementById('ackbox');
+      if(!ack.checked){e.preventDefault();ack.closest('.ack').classList.add('invalid');ack.focus();
+        err5.textContent='Please tick the box above to confirm before sending.';return;}
       done=true;document.getElementById('f-subject').value='Ask the hosts: full question ('+(val('name')||'no name')+')';
       var b=document.getElementById('sendbtn');b.disabled=true;b.textContent='Sending…';
     });
-    function partial(){if(sentStart&&!done&&!sentPartial&&furthest>0){sentPartial=true;post(snapshot('left partway'),true);}}
-    dlg.addEventListener('close',partial);
-    window.addEventListener('pagehide',partial);
+    /* one email per person: the full question if they finish, otherwise one
+       "unfinished" email once we're fairly sure they've left */
+    function partial(keep){
+      clearTimeout(closeTimer);clearTimeout(idleTimer);
+      if(!started||done||sent)return;
+      sent=true;post(snapshot('unfinished question, stopped at step '+(furthest+1)+' of '+N),keep);
+    }
+    function idle(){clearTimeout(idleTimer);if(started&&!done&&!sent)idleTimer=setTimeout(function(){partial(false);},IDLE_WAIT);}
+    form.addEventListener('input',idle);form.addEventListener('click',idle);
+    dlg.addEventListener('close',function(){clearTimeout(idleTimer);if(started&&!done&&!sent)closeTimer=setTimeout(function(){partial(false);},CLOSE_WAIT);});
+    window.addEventListener('pagehide',function(){partial(true);});
     document.getElementById('closeask').addEventListener('click',function(){dlg.close();});
     dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
-    function open(e){if(e)e.preventDefault();dlg.showModal();show(cur);}
+    function open(e){if(e)e.preventDefault();clearTimeout(closeTimer);dlg.showModal();show(cur);idle();}
     document.getElementById('openask').addEventListener('click',open);
     document.querySelectorAll('a[href="#ask"]').forEach(function(a){a.addEventListener('click',function(e){ if(a.classList.contains('btn'))open(e);});});
   })();
