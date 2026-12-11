@@ -151,7 +151,26 @@ section{padding-top:110px;padding-bottom:110px}
 .ask li{padding:13px 0 13px 30px;border-bottom:1px solid var(--note-line);position:relative}
 .ask li:first-child{border-top:1px solid var(--note-line)}
 .ask li::before{content:"";position:absolute;left:2px;top:23px;width:12px;height:2px;background:var(--brass-hi)}
-.ask .btn{margin-top:34px}
+.ask .btn{margin-top:26px;justify-self:start}
+.ask-grid{align-items:start}
+.deck{position:sticky;top:60px}
+.askform{margin-top:34px;display:grid;gap:16px;max-width:560px}
+.askform label{display:grid;gap:7px;font-family:var(--display);font-size:.95rem;font-weight:500;color:#D6E3D6}
+.askform input[type=text],.askform input[type=email],.askform textarea{font:inherit;font-family:var(--body);font-size:1.02rem;font-weight:400;color:var(--ink);background:var(--sheet);border:2px solid transparent;border-radius:12px;padding:12px 14px;width:100%}
+.askform textarea{resize:vertical;min-height:110px}
+.askform input::placeholder,.askform textarea::placeholder{color:#8A9A8E}
+.askform input:focus,.askform textarea:focus{outline:none;border-color:var(--brass-hi)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.valuation{border:1px solid var(--note-line);border-radius:14px;padding:6px 16px 16px;margin:0}
+.valuation legend{padding:0 6px}
+.askform .check{display:flex;align-items:center;gap:10px;color:var(--sheet);font-weight:700;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--brass)}
+.valfields{display:grid;gap:14px;margin-top:10px}
+.js .valuation:not(.open) .valfields{display:none}
+.js .valuation:not(.open){padding-bottom:6px}
+.askform .file input{color:#D6E3D6;font-family:var(--body);font-size:.95rem}
+.askform .file input::file-selector-button{font-family:var(--display);font-weight:600;border:0;border-radius:999px;padding:9px 16px;margin-right:12px;background:var(--sheet);color:var(--note);cursor:pointer}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .fine{font-size:.88rem;color:#9FB7A3;margin-top:18px;max-width:40em}
 
 /* the valuation slip */
@@ -241,6 +260,7 @@ footer a{color:var(--ink)}
   .pillars{grid-template-columns:1fr 1fr}
   .pillar:nth-child(n){margin-top:0}
   .ask-grid{grid-template-columns:1fr;gap:64px}
+  .deck{position:static}
   .hosts{grid-template-columns:1fr}
   .why-grid{grid-template-columns:1fr;gap:48px}
   .symptoms{transform:none}
@@ -253,6 +273,7 @@ footer a{color:var(--ink)}
   .stat,.stat + .stat{padding:26px 0;border-left:0}
   .stat + .stat{border-top:1px solid var(--rule)}
   .pillars{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
   section{padding-top:80px;padding-bottom:80px}
   .host{grid-template-columns:1fr;padding:28px}
   .photo{width:96px;height:96px}
@@ -278,7 +299,7 @@ footer a{color:var(--ink)}
 
   <div class="wrap bar">
     <a class="logo" href="#top" id="top">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#D9AE52" stroke-width="3"/><path d="M14 44 C26 43 30 34 36 27 S46 19 50 19" fill="none" stroke="#D9AE52" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="19" r="5" fill="#D9AE52"/></svg>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#D9AE52" stroke-width="3"/><path d="M15 43 C25 42 29 35 34 29 S42 22.5 46 22.5" fill="none" stroke="#D9AE52" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="22.5" r="4.6" fill="#D9AE52"/></svg>
       Mildly Wealthy
     </a>
     <nav>
@@ -411,13 +432,32 @@ footer a{color:var(--ink)}
         <h2>Ask the hosts</h2>
         <p class="intro">Got a business question? Send it in. Selling, buying, growing, paying yourself, or what to do with the money after a sale. On some episodes we answer listener questions on air.</p>
         <p class="intro">Want a number? Send your financials too, and we'll walk you through a quick valuation range for your business.</p>
-        <ul>
-          <li>Your question, in a sentence or two</li>
-          <li>Industry and location</li>
-          <li>Revenue and profit, if you want a valuation range</li>
-          <li>Anything you've already tried or considered</li>
-        </ul>
-        <a class="btn btn-brass" href="mailto:team@mildlywealthy.com?subject=Ask%20the%20hosts">Send your question</a>
+        <form class="askform" action="https://formsubmit.co/team@mildlywealthy.com" method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="_subject" value="New Ask the hosts question">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://mildlywealthy.com/thanks.html">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="row2">
+            <label>Name<input type="text" name="name" autocomplete="name" required></label>
+            <label>Email<input type="email" name="email" autocomplete="email" required></label>
+          </div>
+          <label>Your question<textarea name="question" rows="4" required placeholder="Should I sell now or grow for two more years?"></textarea></label>
+          <div class="row2">
+            <label>Industry<input type="text" name="industry" placeholder="Commercial HVAC"></label>
+            <label>Location<input type="text" name="location" placeholder="Phoenix, AZ"></label>
+          </div>
+          <fieldset class="valuation">
+            <legend><label class="check"><input type="checkbox" name="wants_valuation" value="Yes" id="wantval"> I'd like a quick valuation range</label></legend>
+            <div class="valfields">
+              <div class="row2">
+                <label>Annual revenue<input type="text" name="revenue" inputmode="decimal" placeholder="$4.2M"></label>
+                <label>Annual profit<input type="text" name="profit" inputmode="decimal" placeholder="$900K"></label>
+              </div>
+              <label class="file">Financials (optional, PDF or spreadsheet, up to 5 MB)<input type="file" name="attachment" accept=".pdf,.xls,.xlsx,.csv"></label>
+            </div>
+          </fieldset>
+          <button class="btn btn-brass" type="submit">Send your question</button>
+        </form>
         <p class="fine">We leave out names and anything that identifies you. A quick take on the show is not a formal valuation, and nothing here is financial, tax or legal advice.</p>
       </div>
 
@@ -577,6 +617,10 @@ footer a{color:var(--ink)}
       el.textContent=pre+Math.round(end*e)+post; if(p<1)requestAnimationFrame(step);}
     requestAnimationFrame(step);
   }
+
+  /* valuation fields toggle */
+  var wv=document.getElementById('wantval');
+  if(wv){var fs=wv.closest('.valuation');var sync=function(){fs.classList.toggle('open',wv.checked);};wv.addEventListener('change',sync);sync();}
 
   /* example carousel */
   (function(){
