@@ -155,22 +155,72 @@ section{padding-top:110px;padding-bottom:110px}
 .ask .btn{margin-top:26px;justify-self:start}
 .ask-grid{align-items:start}
 .deck{position:sticky;top:60px}
-.askform{margin-top:34px;display:grid;gap:16px;max-width:560px}
-.askform label{display:grid;gap:7px;font-family:var(--display);font-size:.95rem;font-weight:500;color:#D6E3D6}
-.askform input[type=text],.askform input[type=email],.askform textarea{font:inherit;font-family:var(--body);font-size:1.02rem;font-weight:400;color:var(--ink);background:var(--sheet);border:2px solid transparent;border-radius:12px;padding:12px 14px;width:100%}
-.askform textarea{resize:vertical;min-height:110px}
-.askform input::placeholder,.askform textarea::placeholder{color:#8A9A8E}
-.askform input:focus,.askform textarea:focus{outline:none;border-color:var(--brass-hi)}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.valuation{border:1px solid var(--note-line);border-radius:14px;padding:6px 16px 16px;margin:0}
-.valuation legend{padding:0 6px}
-.askform .check{display:flex;align-items:center;gap:10px;color:var(--sheet);font-weight:700;cursor:pointer}
-.check input{width:20px;height:20px;accent-color:var(--brass)}
-.valfields{display:grid;gap:14px;margin-top:10px}
-.js .valuation:not(.open) .valfields{display:none}
-.js .valuation:not(.open){padding-bottom:6px}
-.askform .file input{color:#D6E3D6;font-family:var(--body);font-size:.95rem}
-.askform .file input::file-selector-button{font-family:var(--display);font-weight:600;border:0;border-radius:999px;padding:9px 16px;margin-right:12px;background:var(--sheet);color:var(--note);cursor:pointer}
+.how{list-style:none;counter-reset:how;padding:0;margin:34px 0 0;max-width:34em}
+.how li{counter-increment:how;position:relative;padding:14px 0 14px 52px;border-bottom:1px solid var(--note-line);color:#D6E3D6;line-height:1.5}
+.how li:first-child{border-top:1px solid var(--note-line)}
+.how li::before{content:counter(how);background:transparent;position:absolute;left:0;top:13px;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--brass-hi);color:var(--brass-hi);font-family:var(--display);font-weight:700;display:grid;place-items:center;font-size:.95rem}
+.how b{color:var(--sheet);font-family:var(--display);font-weight:700}
+.takes{font-family:var(--display);font-size:.92rem;color:#9FB7A3;margin:12px 0 0}
+
+/* intake modal */
+.dlg{border:0;padding:0;border-radius:26px;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);background:var(--sheet);color:var(--ink);box-shadow:0 40px 100px -20px rgba(0,0,0,.6);overflow:auto}
+.dlg::backdrop{background:rgba(10,30,18,.62);backdrop-filter:blur(6px)}
+.dlg[open]{animation:dlgin .45s cubic-bezier(.2,.9,.25,1)}
+@keyframes dlgin{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.flow{padding:26px 32px 30px}
+.dlg-top{display:flex;align-items:center;gap:16px}
+.prog{flex:1;height:8px;border-radius:4px;background:var(--paper);overflow:hidden}
+.prog span{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--brass),var(--brass-hi));border-radius:4px;transition:width .5s cubic-bezier(.3,.9,.3,1)}
+.dlg-x{width:40px;height:40px;border-radius:50%;border:0;background:var(--paper);cursor:pointer;display:grid;place-items:center}
+.dlg-x svg{width:18px;height:18px;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+.dlg-x:hover{background:var(--rule)}
+.stepcount{font-family:var(--display);font-size:.88rem;color:var(--ink-soft);margin:16px 0 0}
+.step{display:grid;gap:14px}
+.step[hidden]{display:none}
+.step h2{font-size:clamp(1.7rem,4.6vw,2.15rem);font-weight:800;line-height:1.08;margin-top:6px}
+.step .hint{margin:-4px 0 4px;color:var(--ink-soft);font-size:1.02rem}
+.step.enter{animation:stepin .45s cubic-bezier(.2,.9,.25,1)}
+.step.enter-back{animation:stepback .45s cubic-bezier(.2,.9,.25,1)}
+@keyframes stepin{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes stepback{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+.flow label{display:grid;gap:7px;font-family:var(--display);font-size:.95rem;font-weight:500;color:var(--ink-soft)}
+.flow input[type=text],.flow input[type=email],.flow textarea{font:inherit;font-family:var(--body);font-size:1.05rem;color:var(--ink);background:#fff;border:2px solid var(--rule);border-radius:12px;padding:13px 15px;width:100%;transition:border-color .2s}
+.flow textarea{resize:vertical;min-height:130px}
+.flow input::placeholder,.flow textarea::placeholder{color:#97A69A}
+.flow input:focus,.flow textarea:focus{outline:none;border-color:var(--brass)}
+.flow .invalid{border-color:#B44A2A !important}
+.err{margin:0;color:#A3401F;font-family:var(--display);font-size:.92rem;min-height:0}
+.err:empty{display:none}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.nav .btn{margin:0}
+.back{background:none;border:0;font-family:var(--display);font-weight:600;font-size:1rem;color:var(--ink-soft);cursor:pointer;padding:10px 4px}
+.back:hover{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--display);font-size:.92rem;font-weight:500;border:1.5px solid var(--rule);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;transition:border-color .2s,background .2s}
+.chip:hover,.chip.on{border-color:var(--brass);background:#FBF4E4}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice{position:relative;cursor:pointer}
+.choice input{position:absolute;opacity:0}
+.choice span{display:grid;gap:4px;padding:18px;border-radius:16px;border:2px solid var(--rule);background:#fff;font-family:var(--body);font-size:.95rem;color:var(--ink-soft);transition:border-color .2s,background .2s;height:100%}
+.choice b{font-family:var(--display);font-size:1.12rem;color:var(--ink)}
+.choice input:checked + span{border-color:var(--brass);background:#FBF4E4}
+.choice input:focus-visible + span{outline:3px solid var(--brass-hi);outline-offset:2px}
+.valfields{display:grid;gap:14px}
+.valfields[hidden]{display:none}
+.drop{position:relative;cursor:pointer}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop-ui{display:grid;justify-items:center;gap:6px;padding:30px 18px;border:2px dashed var(--rule);border-radius:16px;background:#fff;text-align:center;transition:border-color .2s,background .2s}
+.drop:hover .drop-ui,.drop input:focus-visible + .drop-ui{border-color:var(--brass);background:#FBF4E4}
+.drop-ui svg{width:30px;height:30px;fill:none;stroke:var(--brass);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.drop-ui b{font-family:var(--display);color:var(--ink);font-size:1.05rem;word-break:break-all}
+.drop-ui small{color:var(--ink-soft);font-size:.88rem}
+.fine.dark{color:var(--ink-soft);margin-top:4px}
+@media (max-width:640px){
+  .dlg{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0}
+  .flow{padding:20px 20px 28px}
+  .choices{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.dlg[open],.step.enter,.step.enter-back{animation:none}.prog span{transition:none}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .fine{font-size:.88rem;color:#9FB7A3;margin-top:18px;max-width:40em}
 
@@ -433,33 +483,13 @@ footer a{color:var(--ink)}
         <h2>Ask the hosts</h2>
         <p class="intro">Got a business question? Send it in. Selling, buying, growing, paying yourself, or what to do with the money after a sale. On some episodes we answer listener questions on air.</p>
         <p class="intro">Want a number? Send your financials too, and we'll walk you through a quick valuation range for your business.</p>
-        <form class="askform" action="https://formsubmit.co/team@mildlywealthy.com" method="POST" enctype="multipart/form-data">
-          <input type="hidden" name="_subject" value="New Ask the hosts question">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_next" value="https://mildlywealthy.com/thanks.html">
-          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="row2">
-            <label>Name<input type="text" name="name" autocomplete="name" required></label>
-            <label>Email<input type="email" name="email" autocomplete="email" required></label>
-          </div>
-          <label>Your question<textarea name="question" rows="4" required placeholder="Should I sell now or grow for two more years?"></textarea></label>
-          <div class="row2">
-            <label>Industry<input type="text" name="industry" placeholder="Commercial HVAC"></label>
-            <label>Location<input type="text" name="location" placeholder="Phoenix, AZ"></label>
-          </div>
-          <label>Business website (optional)<input type="text" name="website" inputmode="url" autocomplete="url" placeholder="yourbusiness.com"></label>
-          <fieldset class="valuation">
-            <legend><label class="check"><input type="checkbox" name="wants_valuation" value="Yes" id="wantval"> I'd like a quick valuation range</label></legend>
-            <div class="valfields">
-              <div class="row2">
-                <label>Annual revenue<input type="text" name="revenue" inputmode="decimal" placeholder="$4.2M"></label>
-                <label>Annual profit<input type="text" name="profit" inputmode="decimal" placeholder="$900K"></label>
-              </div>
-            </div>
-          </fieldset>
-          <label class="file">Attach a file (optional: financials, a P&amp;L, anything that helps. PDF, spreadsheet, Word or image, up to 5 MB)<input type="file" name="attachment" accept=".pdf,.xls,.xlsx,.csv,.doc,.docx,.png,.jpg,.jpeg"></label>
-          <button class="btn btn-brass" type="submit">Send your question</button>
-        </form>
+        <ol class="how">
+          <li><b>Tell us where to reply.</b> Just a name and email.</li>
+          <li><b>Ask your question.</b> Anything about selling, buying, growing or paying yourself.</li>
+          <li><b>Add numbers if you want them.</b> Share revenue and profit, or attach financials, for a quick valuation range.</li>
+        </ol>
+        <a class="btn btn-brass" id="openask" href="mailto:team@mildlywealthy.com?subject=Ask%20the%20hosts">Ask a question</a>
+        <p class="takes">Takes about two minutes.</p>
         <p class="fine">We leave out names and anything that identifies you. A quick take on the show is not a formal valuation, and nothing here is financial, tax or legal advice.</p>
       </div>
 
@@ -554,6 +584,81 @@ footer a{color:var(--ink)}
   </section>
 </main>
 
+<dialog class="dlg" id="askdlg" aria-labelledby="dlg-h1">
+  <form id="askflow" class="flow" action="https://formsubmit.co/team@mildlywealthy.com" method="POST" enctype="multipart/form-data" novalidate>
+    <input type="hidden" name="_subject" id="f-subject" value="Ask the hosts: new question">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="https://mildlywealthy.com/thanks.html">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <div class="dlg-top">
+      <div class="prog" aria-hidden="true"><span id="progbar"></span></div>
+      <button type="button" class="dlg-x" id="closeask" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="stepcount" id="stepcount" aria-live="polite">Step 1 of 5</p>
+
+    <div class="step" data-step="1">
+      <h2 id="dlg-h1">First, where should we send our answer?</h2>
+      <p class="hint">We only use this to reply to you.</p>
+      <label>First name<input type="text" name="name" autocomplete="given-name" required></label>
+      <label>Email<input type="email" name="email" autocomplete="email" required></label>
+      <p class="err" role="alert"></p>
+      <div class="nav"><span></span><button type="button" class="btn btn-ink next">Continue</button></div>
+    </div>
+
+    <div class="step" data-step="2" hidden>
+      <h2>What's your question?</h2>
+      <p class="hint">Tap one to start, or write your own.</p>
+      <div class="chips">
+        <button type="button" class="chip">What's my business worth?</button>
+        <button type="button" class="chip">Should I sell now or keep growing?</button>
+        <button type="button" class="chip">How should I pay myself as the owner?</button>
+        <button type="button" class="chip">What would I walk away with after a sale?</button>
+      </div>
+      <label class="sr" for="f-question">Your question</label>
+      <textarea id="f-question" name="question" rows="5" required placeholder="Give us the context. The more you share, the better our answer."></textarea>
+      <p class="err" role="alert"></p>
+      <div class="nav"><button type="button" class="back">Back</button><button type="button" class="btn btn-ink next">Continue</button></div>
+    </div>
+
+    <div class="step" data-step="3" hidden>
+      <h2>Tell us about the business.</h2>
+      <p class="hint">All optional, but it helps us give a real answer.</p>
+      <label>Industry<input type="text" name="industry" placeholder="Commercial HVAC"></label>
+      <label>Location<input type="text" name="location" placeholder="Phoenix, AZ"></label>
+      <label>Website<input type="text" name="website" inputmode="url" autocomplete="url" placeholder="yourbusiness.com"></label>
+      <div class="nav"><button type="button" class="back">Back</button><button type="button" class="btn btn-ink next">Continue</button></div>
+    </div>
+
+    <div class="step" data-step="4" hidden>
+      <h2>Want a quick valuation range?</h2>
+      <p class="hint">Share rough numbers and we'll tell you what we think it's worth.</p>
+      <div class="choices" role="radiogroup" aria-label="Valuation range">
+        <label class="choice"><input type="radio" name="wants_valuation" value="Yes"><span><b>Yes, please</b>I'll share revenue and profit</span></label>
+        <label class="choice"><input type="radio" name="wants_valuation" value="No" checked><span><b>Not right now</b>Just answer my question</span></label>
+      </div>
+      <div class="valfields" hidden>
+        <label>Annual revenue<input type="text" name="revenue" inputmode="decimal" placeholder="$4.2M"></label>
+        <label>Annual profit, before owner pay<input type="text" name="profit" inputmode="decimal" placeholder="$900K"></label>
+      </div>
+      <div class="nav"><button type="button" class="back">Back</button><button type="button" class="btn btn-ink next">Continue</button></div>
+    </div>
+
+    <div class="step" data-step="5" hidden>
+      <h2>Anything to attach?</h2>
+      <p class="hint">Financials, a P&amp;L, a listing, anything that helps. Optional.</p>
+      <label class="drop"><input type="file" name="attachment" accept=".pdf,.xls,.xlsx,.csv,.doc,.docx,.png,.jpg,.jpeg">
+        <span class="drop-ui"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><b id="filename">Choose a file</b><small>PDF, spreadsheet, Word or image. Up to 5 MB.</small></span>
+      </label>
+      <p class="err" role="alert"></p>
+      <div class="nav"><button type="button" class="back">Back</button><button type="submit" class="btn btn-brass" id="sendbtn">Send to Rob and Loren</button></div>
+      <p class="fine dark">We leave out names and anything that identifies you if we use your question on the show. Nothing here is financial, tax or legal advice.</p>
+    </div>
+  </form>
+</dialog>
+
 <footer>
   <div class="wrap">
     <div class="row">
@@ -620,9 +725,79 @@ footer a{color:var(--ink)}
     requestAnimationFrame(step);
   }
 
-  /* valuation fields toggle */
-  var wv=document.getElementById('wantval');
-  if(wv){var fs=wv.closest('.valuation');var sync=function(){fs.classList.toggle('open',wv.checked);};wv.addEventListener('change',sync);sync();}
+  /* step-by-step intake */
+  (function(){
+    var dlg=document.getElementById('askdlg'), form=document.getElementById('askflow');
+    if(!dlg||typeof dlg.showModal!=='function')return;   // old browsers keep the email link
+    var steps=[].slice.call(form.querySelectorAll('.step')), N=steps.length, cur=0;
+    var bar=document.getElementById('progbar'), count=document.getElementById('stepcount');
+    var AJAX='https://formsubmit.co/ajax/team@mildlywealthy.com';
+    var sentStart=false, sentPartial=false, done=false, furthest=0;
+
+    function val(n){var el=form.elements[n];if(!el)return '';if(el.length&&!el.tagName){for(var i=0;i<el.length;i++)if(el[i].checked)return el[i].value;return '';}return (el.value||'').trim();}
+    function snapshot(kind){
+      return {_subject:'Ask the hosts: '+kind+' ('+(val('name')||'no name')+')',_template:'table',_honey:val('_honey'),
+        status:kind,name:val('name'),email:val('email'),question:val('question'),industry:val('industry'),
+        location:val('location'),website:val('website'),wants_valuation:val('wants_valuation'),revenue:val('revenue'),profit:val('profit'),
+        last_step_reached:(furthest+1)+' of '+N};
+    }
+    function post(data,keep){
+      if(data._honey)return;
+      try{fetch(AJAX,{method:'POST',keepalive:!!keep,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});}catch(e){}
+    }
+    function show(i,back){
+      steps[cur].hidden=true;cur=i;var st=steps[cur];st.hidden=false;
+      st.classList.remove('enter','enter-back');void st.offsetWidth;st.classList.add(back?'enter-back':'enter');
+      furthest=Math.max(furthest,cur);
+      bar.style.width=((cur+1)/N*100)+'%';count.textContent='Step '+(cur+1)+' of '+N;
+      var f=st.querySelector('input:not([type=hidden]):not([type=radio]):not([type=file]),textarea');
+      if(f)setTimeout(function(){f.focus({preventScroll:true});},60);
+    }
+    function check(){
+      var st=steps[cur], err=st.querySelector('.err'), bad=null;
+      st.querySelectorAll('[required]').forEach(function(el){el.classList.remove('invalid');if(!bad&&!el.checkValidity()){bad=el;}});
+      if(bad){bad.classList.add('invalid');bad.focus();
+        if(err)err.textContent=bad.type==='email'?'Please enter a valid email so we can reply.':(bad.name==='question'?'Tell us your question first.':'Please fill this in.');return false;}
+      if(err)err.textContent='';return true;
+    }
+    form.addEventListener('click',function(e){
+      var t=e.target.closest('button');if(!t)return;
+      if(t.classList.contains('next')){
+        if(!check())return;
+        if(cur===0&&!sentStart){sentStart=true;post(snapshot('new lead started'));}
+        show(cur+1);
+      } else if(t.classList.contains('back')){show(cur-1,true);}
+      else if(t.classList.contains('chip')){
+        var ta=form.elements.question;form.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});t.classList.add('on');
+        if(!ta.value.trim()||/\?$/.test(ta.value.trim())&&ta.value.length<60){ta.value=t.textContent+' ';}
+        ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);
+      }
+    });
+    form.addEventListener('keydown',function(e){
+      if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='file'){e.preventDefault();var n=steps[cur].querySelector('.next');if(n)n.click();}
+    });
+    [].forEach.call(form.elements.wants_valuation,function(r){r.addEventListener('change',function(){
+      form.querySelector('.valfields').hidden=val('wants_valuation')!=='Yes';});});
+    var fileIn=form.elements.attachment, fname=document.getElementById('filename'), err5=steps[N-1].querySelector('.err');
+    fileIn.addEventListener('change',function(){
+      var f=fileIn.files[0];err5.textContent='';
+      if(f&&f.size>5*1024*1024){err5.textContent='That file is over 5 MB. Try a smaller one, or email it to team@mildlywealthy.com.';fileIn.value='';f=null;}
+      fname.textContent=f?f.name:'Choose a file';
+    });
+    form.addEventListener('submit',function(e){
+      if(cur!==N-1){e.preventDefault();return;}
+      done=true;document.getElementById('f-subject').value='Ask the hosts: full question ('+(val('name')||'no name')+')';
+      var b=document.getElementById('sendbtn');b.disabled=true;b.textContent='Sending…';
+    });
+    function partial(){if(sentStart&&!done&&!sentPartial&&furthest>0){sentPartial=true;post(snapshot('left partway'),true);}}
+    dlg.addEventListener('close',partial);
+    window.addEventListener('pagehide',partial);
+    document.getElementById('closeask').addEventListener('click',function(){dlg.close();});
+    dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+    function open(e){if(e)e.preventDefault();dlg.showModal();show(cur);}
+    document.getElementById('openask').addEventListener('click',open);
+    document.querySelectorAll('a[href="#ask"]').forEach(function(a){a.addEventListener('click',function(e){ if(a.classList.contains('btn'))open(e);});});
+  })();
 
   /* example carousel */
   (function(){
