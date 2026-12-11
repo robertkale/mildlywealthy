@@ -166,11 +166,12 @@ section{padding-top:110px;padding-bottom:110px}
 .slip.in .range-fill{transform:scaleX(1)}
 .range-val{font-family:var(--display);font-weight:800;font-size:2rem;letter-spacing:-.02em;color:var(--note)}
 .slip .take{font-style:italic;color:var(--ink-soft);margin:14px 0 0;font-size:1rem;line-height:1.5}
-.stamp{position:absolute;right:26px;top:66px;transform:rotate(-12deg);font-family:var(--display);font-weight:800;font-size:.8rem;color:var(--brass);border:2px solid var(--brass);border-radius:8px;padding:4px 8px;opacity:.85}
+.stamp{position:absolute;right:26px;top:104px;transform:rotate(-12deg);font-family:var(--display);font-weight:800;font-size:.8rem;color:var(--brass);border:2px solid var(--brass);border-radius:8px;padding:4px 8px;opacity:.85}
 
 /* ---------- hosts ---------- */
 .hosts{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.host{background:var(--sheet);border:1px solid var(--rule);border-radius:24px;padding:36px;display:grid;grid-template-columns:96px 1fr;gap:26px;align-items:start}
+.host{background:var(--sheet);border:1px solid var(--rule);border-radius:24px;padding:36px;display:grid;grid-template-columns:120px 1fr;gap:26px;align-items:start}
+.photo{width:120px;height:120px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px var(--sheet),0 0 0 6px var(--brass)}
 .mono{width:96px;height:96px;border-radius:50%;background:var(--note);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:2.1rem;color:var(--brass-hi);letter-spacing:-.04em;position:relative}
 .mono::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1.5px dashed rgba(217,174,82,.45)}
 .host h3{font-size:2rem;font-weight:800}
@@ -230,7 +231,7 @@ footer a{color:var(--ink)}
   .pillars{grid-template-columns:1fr}
   section{padding-top:80px;padding-bottom:80px}
   .host{grid-template-columns:1fr;padding:28px}
-  .mono{width:72px;height:72px;font-size:1.6rem}
+  .photo{width:96px;height:96px}
   .slip{transform:rotate(-1.2deg);padding:26px 22px 22px}
   .stamp{display:none}
   .chart{padding:16px 10px 8px}
@@ -297,13 +298,6 @@ footer a{color:var(--ink)}
   </div>
 </header>
 
-<div class="ledger">
-  <div class="wrap">
-    <div class="stat reveal"><b data-count="100" data-pre="$" data-post="M+">$100M+</b><span>in business sales closed by Business Exits in each of the last three years</span></div>
-    <div class="stat reveal"><b>$3M–$100M</b><span>enterprise value of the acquisitions we've personally invested in</span></div>
-    <div class="stat reveal"><b data-count="1" data-pre="#" data-post="">#1</b><span>business broker on Axial, three years running</span></div>
-  </div>
-</div>
 
 <main>
   <section class="why" id="why">
@@ -320,7 +314,7 @@ footer a{color:var(--ink)}
           <li>You have opinions about cap rates</li>
           <li>Your accountant knows your kids' names</li>
           <li>You still drive across town for cheaper gas</li>
-          <li>Someone richer than you once called you rich</li>
+          <li>You've looked up what your house is worth, just for fun</li>
         </ul>
       </div>
     </div>
@@ -401,19 +395,19 @@ footer a{color:var(--ink)}
       </div>
       <div class="hosts">
         <article class="host reveal">
-          <div class="mono" aria-hidden="true">RK</div>
+          <img class="photo" src="img/rob.jpg" alt="Rob Kale" width="240" height="240" loading="lazy">
           <div>
             <h3>Rob Kale</h3>
-            <p class="role">Co-owner and CFO, Business Exits</p>
-            <p>Rob runs deals and finance at Business Exits, advising owners of companies doing $2M to $60M a year. He also builds software, including VettingVault, a due diligence platform for M&amp;A teams.</p>
+            <p class="role">Co-owner, Business Exits</p>
+            <p>Rob got his start in financial analysis and launched his first marketing company at 25. He's bought and sold real estate along the way, and since 2017 he's helped business owners sell their companies. He trains jiu jitsu, which is still easier than bedtime with two kids. He lives in Los Angeles with his wife and their two kids.</p>
           </div>
         </article>
         <article class="host reveal">
-          <div class="mono" aria-hidden="true">LV</div>
+          <img class="photo" src="img/loren.jpg" alt="Loren Vandegrift" width="240" height="240" loading="lazy">
           <div>
             <h3>Loren Vandegrift</h3>
-            <p class="role">Co-owner and President, Business Exits</p>
-            <p>Loren leads Business Exits and has spent years in the room when owners sign the biggest check of their lives. He knows what happens to that money afterward.</p>
+            <p class="role">Co-owner, Business Exits</p>
+            <p>Loren has sold more than $100M worth of businesses and bought and sold real estate along the way. He's also the brains behind VettingVault, software that keeps M&amp;A due diligence from turning into a 400-email thread. He lives in Los Angeles with his wife and two kids, and yes, he has opinions about cap rates.</p>
           </div>
         </article>
       </div>
