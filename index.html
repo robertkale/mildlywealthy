@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mildly Wealthy</title>
+<meta name="description" content="Money, real estate, buying businesses and building with AI. A show and newsletter from Rob Kale and Loren Vandegrift, two business brokers who see inside hundreds of companies.">
+<meta property="og:title" content="Mildly Wealthy">
+<meta property="og:description" content="How normal people actually get mildly wealthy. Money, real estate, deals and AI, from two business brokers.">
+<meta property="og:url" content="https://mildlywealthy.com">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E8EEE5;      /* banknote paper */
+  --sheet:#F7F9F4;
+  --ink:#16321F;        /* deep note green */
+  --ink-soft:#4B5F50;
+  --brass:#A97A1E;      /* coin brass */
+  --rule:#C7D3C3;
+  --display:"Bricolage Grotesque", system-ui, sans-serif;
+  --body:"Source Serif 4", Georgia, serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.125rem;line-height:1.65}
+a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--brass)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);line-height:1.02;margin:0;letter-spacing:-.02em}
+
+/* top bar */
+.bar{display:flex;justify-content:space-between;align-items:center;padding-top:22px;padding-bottom:22px;font-family:var(--display);font-weight:600}
+.bar nav a{margin-left:22px;text-decoration:none;font-weight:400}
+
+/* hero */
+.hero{padding-top:56px;padding-bottom:40px}
+.hero h1{font-size:clamp(3.4rem,11vw,9rem);font-weight:800}
+.hero .lede{max-width:34ch;font-size:clamp(1.2rem,2.2vw,1.45rem);margin:28px 0 0;color:var(--ink-soft)}
+
+/* the scale: the one bold thing */
+.scale{margin:64px 0 8px;position:relative}
+.scale .track{height:14px;border-radius:7px;background:linear-gradient(90deg,#B9C7B5 0%,var(--ink) 100%)}
+.scale .ticks{display:flex;justify-content:space-between;margin-top:14px;font-family:var(--display);font-size:.95rem;color:var(--ink-soft)}
+.scale .ticks span{flex:1}
+.scale .ticks span:nth-child(2){text-align:center}
+.scale .ticks span:last-child{text-align:right}
+.marker{position:absolute;top:-54px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.marker b{font-family:var(--display);font-weight:800;background:var(--brass);color:var(--sheet);padding:6px 12px;border-radius:6px;white-space:nowrap;font-size:1rem}
+.marker i{width:3px;height:40px;background:var(--brass)}
+@media (prefers-reduced-motion:no-preference){
+  .marker{animation:settle 1.6s cubic-bezier(.2,.8,.2,1) .3s both}
+  @keyframes settle{0%{left:4%}55%{left:63%}78%{left:46%}100%{left:50%}}
+}
+.scale-note{font-size:.95rem;color:var(--ink-soft);margin:22px 0 0}
+
+/* sections */
+section{padding:80px 0;border-top:1px solid var(--rule)}
+section h2{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;max-width:18ch}
+.intro{max-width:60ch;margin:20px 0 0;color:var(--ink-soft)}
+
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 56px;margin-top:48px}
+.topics h3{font-size:1.55rem;font-weight:600;margin-bottom:8px}
+.topics p{margin:0;max-width:44ch}
+
+.hosts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;margin-top:44px}
+.hosts h3{font-size:2rem;font-weight:800}
+.hosts .role{font-family:var(--display);color:var(--brass);margin:6px 0 14px}
+.hosts p{margin:0;max-width:44ch}
+
+/* teardown */
+.teardown{background:var(--ink);color:var(--sheet);border-top:0}
+.teardown h2{color:var(--sheet)}
+.teardown .intro{color:#C9D6C6}
+.teardown ul{list-style:none;padding:0;margin:36px 0 0;max-width:52ch}
+.teardown li{padding:14px 0;border-bottom:1px solid #2F5139}
+.teardown li:first-child{border-top:1px solid #2F5139}
+.btn{display:inline-block;font-family:var(--display);font-weight:600;font-size:1.05rem;padding:14px 26px;border-radius:8px;text-decoration:none;border:0;cursor:pointer}
+.btn-brass{background:var(--brass);color:var(--sheet);margin-top:36px}
+.btn-brass:hover{background:#C08C25;color:var(--sheet)}
+.fine{font-size:.9rem;color:#A9BBA6;margin-top:16px}
+
+/* subscribe */
+.subscribe form{display:flex;gap:12px;margin-top:32px;max-width:560px;flex-wrap:wrap}
+.subscribe input{flex:1 1 260px;font:inherit;font-size:1.05rem;padding:13px 16px;border:2px solid var(--ink);border-radius:8px;background:var(--sheet);color:var(--ink)}
+.btn-ink{background:var(--ink);color:var(--sheet)}
+.btn-ink:hover{background:#24482F;color:var(--sheet)}
+.channels{margin-top:28px;color:var(--ink-soft)}
+
+footer{padding-top:40px;padding-bottom:56px;border-top:1px solid var(--rule);font-size:.95rem;color:var(--ink-soft)}
+footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+
+@media (max-width:720px){
+  .bar nav a:not(:last-child){display:none}
+  .hero{padding-top:28px}
+  .topics,.hosts{grid-template-columns:1fr;gap:36px}
+  section{padding:60px 0}
+  .scale{margin-top:72px}
+  .scale .ticks{font-size:.8rem}
+  .marker b{font-size:.9rem}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap bar">
+  <span>Mildly Wealthy</span>
+  <nav>
+    <a href="#topics">The show</a>
+    <a href="#hosts">Hosts</a>
+    <a href="#subscribe">Subscribe</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <h1>Mildly<br>Wealthy</h1>
+    <p class="lede">Real money talk from two guys who see inside hundreds of businesses. How normal people actually build wealth, and keep it.</p>
+
+    <div class="scale" role="img" aria-label="A wealth scale from broke to private jet, with the marker resting in the middle at mildly wealthy">
+      <div class="marker" aria-hidden="true"><b>You are here</b><i></i></div>
+      <div class="track"></div>
+      <div class="ticks" aria-hidden="true"><span>Broke</span><span>Mildly wealthy</span><span>Private jet</span></div>
+    </div>
+    <p class="scale-note">The goal isn't the jet. It's enough, on purpose.</p>
+  </div>
+
+  <section id="topics">
+    <div class="wrap">
+      <h2>What we talk about</h2>
+      <p class="intro">A weekly video show and newsletter. Our own money, our own deals, and what we learn from the owners we work with every day.</p>
+      <div class="topics">
+        <div>
+          <h3>Personal money</h3>
+          <p>What we actually do with ours, what wealth costs in real life, and how to decide what "enough" means for your family.</p>
+        </div>
+        <div>
+          <h3>Real estate</h3>
+          <p>What we own, what worked, what didn't, and how property stacks up against the other ways to build wealth.</p>
+        </div>
+        <div>
+          <h3>Buying businesses</h3>
+          <p>The acquisitions we've invested in, the numbers behind them, and why a boring business can beat a rental.</p>
+        </div>
+        <div>
+          <h3>Building with AI</h3>
+          <p>We build real software with AI and sell it to paying customers. We show what we're building, what it earns, and the tricks that work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="teardown" id="teardown">
+    <div class="wrap">
+      <h2>Send us your numbers</h2>
+      <p class="intro">Every episode we tear down a real listener's finances and say what we'd do in their shoes. We change names and anything that identifies you.</p>
+      <ul>
+        <li>Income, and where it comes from</li>
+        <li>What you own: home, investments, a business, rentals</li>
+        <li>What you owe</li>
+        <li>The decision you're stuck on</li>
+      </ul>
+      <a class="btn btn-brass" href="mailto:team@mildlywealthy.com?subject=Teardown%20submission">Email team@mildlywealthy.com</a>
+      <p class="fine">This is a show, not financial, tax or legal advice.</p>
+    </div>
+  </section>
+
+  <section id="hosts">
+    <div class="wrap">
+      <h2>Your hosts</h2>
+      <div class="hosts">
+        <div>
+          <h3>Rob Kale</h3>
+          <p class="role">Co-owner, Business Exits</p>
+          <p>Rob helps owners sell companies doing $2M to $60M a year. On the side he builds AI software with paying customers, including VettingVault, ArmoryAI and Armory Intel.</p>
+        </div>
+        <div>
+          <h3>Loren Vandegrift</h3>
+          <p class="role">President, Business Exits</p>
+          <p>Loren runs Business Exits, the brokerage behind more than $100M in business sales in each of the last three years. He's seen what owners do with the money the day after closing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="subscribe" id="subscribe">
+    <div class="wrap">
+      <h2>Get each episode by email</h2>
+      <p class="intro">One email a week with the episode, the notes, and the numbers. Free.</p>
+      <form action="https://mildlywealthy.substack.com/subscribe" method="get" target="_blank">
+        <label for="email" class="sr" style="position:absolute;left:-9999px">Email address</label>
+        <input id="email" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+        <button class="btn btn-ink" type="submit">Subscribe</button>
+      </form>
+      <p class="channels">Also on <a href="https://mildlywealthy.substack.com">Substack</a> and <a href="https://www.youtube.com/@mildlywealthy">YouTube</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>© 2026 Mildly Wealthy · <a href="mailto:team@mildlywealthy.com">team@mildlywealthy.com</a></span>
+    <span>Thinking about selling your business? <a href="https://businessexits.com">Talk to Business Exits</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
