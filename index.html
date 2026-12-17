@@ -92,6 +92,8 @@ h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.025em;line-height:
 .wave i{flex:1;background:var(--brass-hi);border-radius:2px;opacity:.85;height:var(--h);transform-origin:center}
 @media (prefers-reduced-motion:no-preference){ .wave i{animation:wv 1.3s ease-in-out infinite alternate;animation-delay:var(--d)} }
 @keyframes wv{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.trailer{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:20px;border:1px solid rgba(191,214,194,.2);border-radius:14px;background:#000}
+.trailer-cap{display:flex;justify-content:space-between;margin:10px 2px 0;font-family:var(--display);font-size:.85rem;color:var(--mint)}
 .player{display:flex;align-items:center;gap:14px;margin-top:16px;font-family:var(--display);font-size:.85rem;color:var(--mint)}
 .play{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:var(--brass-hi);display:grid;place-items:center}
 .play svg{width:14px;height:14px;fill:var(--note);margin-left:2px}
@@ -393,19 +395,15 @@ footer a{color:var(--ink)}
       </div>
     </div>
 
-    <figure class="show" aria-label="A preview of the show: rotating listener questions and the topics we cover">
+    <figure class="show" aria-label="A preview of the show: rotating listener questions, the trailer and the topics we cover">
       <div class="show-top">
         <div class="hosts-mini"><img src="img/rob.jpg" alt="" width="68" height="68"><img src="img/loren.jpg" alt="" width="68" height="68"><span>with Rob and Loren</span></div>
         <span class="pill">New every week</span>
       </div>
       <p class="show-label">On the show</p>
       <div class="qbox" aria-live="off"><span id="qtext">Should I buy a business or a rental?</span><span class="caret" aria-hidden="true"></span></div>
-      <div class="wave" id="wave" aria-hidden="true"></div>
-      <div class="player" aria-hidden="true">
-        <span class="play"><svg viewBox="0 0 12 14"><path d="M0 0l12 7-12 7z"/></svg></span>
-        <span class="track"><span></span></span>
-        <span>12:48</span>
-      </div>
+      <iframe class="trailer" src="https://www.youtube-nocookie.com/embed/QY4_-KbVF74?rel=0" title="Mildly Wealthy trailer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <p class="trailer-cap">Watch the trailer <span>0:22</span></p>
       <div class="topics" id="topics"><span>Money</span><span>Business</span><span>Investing</span><span>Real estate</span><span>Tech</span></div>
     </figure>
   </div>
